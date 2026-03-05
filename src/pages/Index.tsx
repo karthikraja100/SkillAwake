@@ -6,12 +6,12 @@ import CoursesGrid from "@/components/CoursesGrid";
 import HowToEnroll from "@/components/HowToEnroll";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Footer from "@/components/Footer";
-import ScrollRocket from "@/components/ScrollRocket";
+import RocketCursor from "@/components/RocketCursor";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <ScrollRocket />
+      <RocketCursor />
       <Navbar />
       <HeroSection />
       <TrustBanner />
