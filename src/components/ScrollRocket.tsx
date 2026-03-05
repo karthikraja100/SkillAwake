@@ -1,22 +1,27 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Rocket } from "lucide-react";
 
 const ScrollRocket = () => {
-  const { scrollYProgress } = useScroll();
-
-  const x = useTransform(scrollYProgress, [0, 1], ["5vw", "85vw"]);
-  const y = useTransform(scrollYProgress, [0, 1], ["85vh", "80px"]);
-  const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-45, -35, -30]);
-
   return (
     <motion.div
       className="fixed z-40 pointer-events-none"
-      style={{ x, y, rotate }}
+      animate={{
+        x: ["5vw", "45vw", "85vw", "45vw", "5vw"],
+        y: ["85vh", "40vh", "80px", "40vh", "85vh"],
+      }}
+      transition={{
+        duration: 12,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
     >
-      <div className="relative">
+      <motion.div
+        animate={{ rotate: [-45, -30, -45, -60, -45] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      >
         <Rocket size={28} className="text-primary drop-shadow-lg" />
         <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full" />
-      </div>
+      </motion.div>
     </motion.div>
   );
 };
