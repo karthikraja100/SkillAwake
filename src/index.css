@@ -6,57 +6,57 @@
 
 @layer base {
   :root {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 96%;
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
 
-    --card: 222 40% 10%;
-    --card-foreground: 210 40% 96%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 222 40% 10%;
-    --popover-foreground: 210 40% 96%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 24 95% 55%;
+    --primary: 24 95% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 60% 18%;
-    --secondary-foreground: 210 40% 96%;
+    --secondary: 220 20% 92%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 222 30% 14%;
-    --muted-foreground: 215 20% 60%;
+    --muted: 220 15% 90%;
+    --muted-foreground: 215 16% 42%;
 
-    --accent: 320 80% 55%;
+    --accent: 320 80% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
-    --ring: 24 95% 55%;
+    --border: 220 15% 87%;
+    --input: 220 15% 87%;
+    --ring: 24 95% 50%;
 
     --radius: 0.75rem;
 
-    --deep-blue: 222 60% 12%;
-    --bright-orange: 24 95% 55%;
-    --magenta: 320 80% 55%;
-    --cyan-glow: 190 90% 50%;
+    --deep-blue: 222 60% 20%;
+    --bright-orange: 24 95% 50%;
+    --magenta: 320 80% 50%;
+    --cyan-glow: 190 80% 40%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(24 95% 55%), hsl(320 80% 55%));
-    --gradient-hero: linear-gradient(135deg, hsl(222 60% 8%), hsl(222 60% 14%), hsl(240 50% 12%));
-    --gradient-card: linear-gradient(145deg, hsl(222 40% 12%), hsl(222 40% 8%));
-    --gradient-glass: linear-gradient(135deg, hsla(222 40% 20% / 0.4), hsla(222 40% 10% / 0.2));
+    --gradient-primary: linear-gradient(135deg, hsl(24 95% 50%), hsl(320 80% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 25% 96%), hsl(230 20% 93%), hsl(220 20% 97%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 20% 97%));
+    --gradient-glass: linear-gradient(135deg, hsla(0 0% 100% / 0.7), hsla(220 20% 97% / 0.5));
 
-    --shadow-glow-orange: 0 0 40px -10px hsl(24 95% 55% / 0.4);
-    --shadow-glow-magenta: 0 0 40px -10px hsl(320 80% 55% / 0.4);
+    --shadow-glow-orange: 0 8px 30px -10px hsl(24 95% 50% / 0.3);
+    --shadow-glow-magenta: 0 8px 30px -10px hsl(320 80% 50% / 0.3);
 
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 24 95% 55%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 24 95% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 222 30% 14%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 222 30% 18%;
-    --sidebar-ring: 24 95% 55%;
+    --sidebar-accent: 220 15% 90%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 15% 87%;
+    --sidebar-ring: 24 95% 50%;
   }
 }
 
@@ -75,7 +75,8 @@
 
 @layer utilities {
   .glass {
-    @apply bg-secondary/40 backdrop-blur-xl border border-border/50;
+    @apply backdrop-blur-xl border border-border/50;
+    background: var(--gradient-glass);
   }
   .gradient-text {
     @apply bg-clip-text text-transparent;
