@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/skill-awake-logo.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -15,8 +16,8 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass">
       <div className="container flex h-16 items-center justify-between">
-        <a href="#" className="font-display text-xl font-bold gradient-text">
-          Skill Awake
+        <a href="/" className="flex items-center gap-2">
+          <img src={logo} alt="Skill Awake" className="h-10 w-auto" />
         </a>
 
         {/* Desktop */}
