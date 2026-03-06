@@ -1,8 +1,13 @@
+import logo from "@/assets/skill-awake-logo.png";
+
 const Footer = () => {
   return (
     <footer id="footer" className="border-t border-border/30 py-10 px-4">
       <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-        <p>© 2026 <span className="font-display font-semibold gradient-text">Skill Awake</span>. All rights reserved.</p>
+        <div className="flex items-center gap-2">
+          <img src={logo} alt="Skill Awake" className="h-8 w-auto" />
+          <p>© 2026 All rights reserved.</p>
+        </div>
 
         <div className="flex items-center gap-6">
           <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
