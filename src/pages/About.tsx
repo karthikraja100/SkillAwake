@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Linkedin, MessageCircle, Instagram, Mail, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, Linkedin, MessageCircle, Instagram, Mail, Sparkles, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import RocketCursor from "@/components/RocketCursor";
+import logo from "@/assets/skill-awake-logo.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -49,6 +50,13 @@ const contactCards = [
   },
 ];
 
+const storyHighlights = [
+  "100% hands-on, project-based learning",
+  "Govt. of India Registered (UDYAM-TN-03-0313682)",
+  "Mentoring in Fullstack, ML, Python & ERPNext",
+  "Built by students, for students",
+];
+
 const About = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -56,20 +64,29 @@ const About = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-center justify-center gradient-hero-bg overflow-hidden pt-16">
+      <section className="relative min-h-[75vh] flex items-center justify-center overflow-hidden pt-16 mesh-gradient noise">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full bg-accent/10 blur-3xl" />
+          <motion.div
+            className="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full bg-primary/8 blur-[100px]"
+            animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] rounded-full bg-accent/8 blur-[100px]"
+            animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
+            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div className="absolute inset-0 dot-pattern opacity-30" />
         </div>
         <div className="container relative z-10 text-center px-4">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-muted-foreground mb-8">
+          <motion.div initial={{ opacity: 0, y: 20, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.6 }}>
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-strong text-sm text-muted-foreground mb-8 gradient-border">
               <Sparkles size={16} className="text-primary" />
-              <span className="font-display tracking-widest font-semibold gradient-text">ABOUT US</span>
+              <span className="font-display tracking-[0.2em] font-semibold gradient-text text-xs">ABOUT US</span>
             </div>
           </motion.div>
           <motion.h1
-            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 max-w-4xl mx-auto"
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6 max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
@@ -86,25 +103,32 @@ const About = () => {
             We are a team of six 4th-year seniors dedicated to helping students master real-world tech skills through 100% hands-on bootcamps.
           </motion.p>
         </div>
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-20" />
       </section>
 
       {/* Our Story */}
-      <section className="py-24 px-4">
-        <div className="container grid md:grid-cols-2 gap-12 items-center">
+      <section className="py-24 px-4 relative">
+        <div className="absolute inset-0 dot-pattern opacity-10" />
+        <div className="container grid md:grid-cols-2 gap-16 items-center relative z-10">
           <motion.div
-            className="relative rounded-2xl overflow-hidden aspect-[4/3] glass"
+            className="relative rounded-3xl overflow-hidden aspect-[4/3] glass-strong gradient-border"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div className="absolute inset-0 gradient-primary-bg opacity-20" />
+            <div className="absolute inset-0 gradient-primary-bg opacity-10" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center space-y-3">
-                <div className="w-20 h-20 mx-auto rounded-full bg-primary/20 flex items-center justify-center">
-                  <Sparkles size={32} className="text-primary" />
-                </div>
-                <p className="text-muted-foreground font-display font-semibold">Team Collaboration</p>
+              <div className="text-center space-y-4">
+                <motion.div
+                  className="w-24 h-24 mx-auto rounded-2xl bg-primary/15 flex items-center justify-center"
+                  animate={{ rotate: [0, 5, -5, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <img src={logo} alt="Skill Awake" className="h-16 w-auto" />
+                </motion.div>
+                <p className="text-muted-foreground font-display font-semibold text-lg">Team Collaboration</p>
+                <p className="text-muted-foreground/60 text-sm">6 engineers, 1 mission</p>
               </div>
             </div>
           </motion.div>
@@ -115,19 +139,29 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-strong text-xs font-semibold text-muted-foreground mb-4 gradient-border">
+              <Sparkles size={12} className="text-primary" />
+              OUR JOURNEY
+            </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
               Our <span className="gradient-text">Story</span>
             </h2>
             <p className="text-muted-foreground leading-relaxed text-lg mb-4">
               Skill Awake was born out of a simple realization: college curriculum alone isn't enough to crack modern tech interviews.
             </p>
-            <p className="text-muted-foreground leading-relaxed text-lg mb-6">
-              We built the exact platform we wished we had in our 1st year. Today, as a{" "}
-              <span className="font-semibold text-foreground">
-                Govt. of India Registered Micro Enterprise (UDYAM-TN-03-0313682)
-              </span>
-              , we mentor students in Fullstack, ML, Python, and ERPNext.
+            <p className="text-muted-foreground leading-relaxed text-lg mb-8">
+              We built the exact platform we wished we had in our 1st year — practical, affordable, and results-driven.
             </p>
+
+            <ul className="space-y-3 mb-8">
+              {storyHighlights.map((h) => (
+                <li key={h} className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <CheckCircle2 size={16} className="text-primary shrink-0" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+
             <Button variant="hero" size="lg" asChild>
               <a href="/#courses">
                 Explore Bootcamps <ArrowRight size={18} />
@@ -138,10 +172,21 @@ const About = () => {
       </section>
 
       {/* Mentors */}
-      <section className="py-24 px-4 gradient-hero-bg">
-        <div className="container text-center mb-16">
+      <section className="py-24 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 gradient-hero-bg" />
+        <div className="absolute inset-0 dot-pattern opacity-15" />
+
+        <div className="container relative z-10 text-center mb-16">
+          <motion.div
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-strong text-xs font-semibold text-muted-foreground mb-4 gradient-border"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+          >
+            THE TEAM
+          </motion.div>
           <motion.h2
-            className="font-display text-3xl md:text-4xl font-bold mb-4"
+            className="font-display text-3xl md:text-5xl font-bold mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -149,33 +194,37 @@ const About = () => {
             Meet Your <span className="gradient-text">Mentors</span>
           </motion.h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Six passionate engineers who are building the future of tech education.
+            Six passionate engineers building the future of tech education.
           </p>
         </div>
 
-        <div className="container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="container relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {mentors.map((m, i) => (
             <motion.div
               key={m.name}
-              className="glass rounded-2xl p-8 text-center group hover:scale-[1.03] transition-transform duration-300"
+              className="glass-strong rounded-2xl p-8 text-center group hover:-translate-y-2 transition-all duration-500 gradient-border"
               custom={i}
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
             >
-              <div className="w-24 h-24 mx-auto rounded-full gradient-primary-bg mb-5 flex items-center justify-center text-primary-foreground font-display text-2xl font-bold shadow-lg">
+              <motion.div
+                className="w-24 h-24 mx-auto rounded-full gradient-primary-bg mb-5 flex items-center justify-center text-primary-foreground font-display text-2xl font-bold shadow-xl relative"
+                whileHover={{ scale: 1.1 }}
+              >
                 {m.name.split(" ").map((n) => n[0]).join("")}
-              </div>
+                <div className="absolute inset-0 rounded-full border-2 border-primary/20 animate-[pulse-ring_2s_ease-out_infinite]" />
+              </motion.div>
               <h3 className="font-display text-xl font-bold mb-1">{m.name}</h3>
               <p className="text-muted-foreground text-sm mb-4">{m.role}</p>
               <a
                 href={m.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline font-medium"
               >
-                <Linkedin size={16} /> LinkedIn
+                <Linkedin size={16} /> Connect
               </a>
             </motion.div>
           ))}
@@ -183,10 +232,11 @@ const About = () => {
       </section>
 
       {/* Contact */}
-      <section className="py-24 px-4">
-        <div className="container text-center mb-16">
+      <section className="py-24 px-4 relative">
+        <div className="absolute inset-0 mesh-gradient" />
+        <div className="container relative z-10 text-center mb-16">
           <motion.h2
-            className="font-display text-3xl md:text-4xl font-bold mb-4"
+            className="font-display text-3xl md:text-5xl font-bold mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -199,26 +249,27 @@ const About = () => {
           </p>
         </div>
 
-        <div className="container grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="container relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8">
           {contactCards.map((c, i) => (
             <motion.a
               key={c.title}
               href={c.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass rounded-2xl p-8 text-center group hover:scale-[1.04] transition-all duration-300 block"
+              className="glass-strong rounded-2xl p-8 text-center group hover:-translate-y-3 transition-all duration-500 block gradient-border"
               custom={i}
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              whileHover={{ y: -6 }}
             >
-              <div
-                className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-white mb-5 ${c.glow} group-hover:scale-110 transition-transform duration-300`}
+              <motion.div
+                className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-white mb-5 ${c.glow}`}
+                whileHover={{ scale: 1.15, rotate: 5 }}
+                transition={{ type: "spring", stiffness: 300 }}
               >
                 {c.icon}
-              </div>
+              </motion.div>
               <h3 className="font-display text-xl font-bold mb-2">{c.title}</h3>
               <p className="text-muted-foreground text-sm">{c.subtitle}</p>
             </motion.a>
@@ -227,13 +278,13 @@ const About = () => {
 
         {/* Email callout */}
         <motion.div
-          className="container mt-12 text-center"
+          className="container relative z-10 mt-12 text-center"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
         >
-          <div className="inline-flex items-center gap-2 glass rounded-full px-6 py-3 text-muted-foreground">
+          <div className="inline-flex items-center gap-2 glass-strong rounded-full px-6 py-3 text-muted-foreground gradient-border">
             <Mail size={18} className="text-primary" />
             <span className="font-medium">hello@skillawake.in</span>
           </div>
@@ -241,12 +292,12 @@ const About = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border/30 py-10 px-4">
+      <footer className="border-t border-border/30 py-10 px-4 bg-foreground/[0.03]">
         <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>
-            © 2026{" "}
-            <span className="font-display font-semibold gradient-text">Skill Awake</span>. All rights reserved.
-          </p>
+          <div className="flex items-center gap-3">
+            <img src={logo} alt="Skill Awake" className="h-8 w-auto" />
+            <p>© 2026 All rights reserved.</p>
+          </div>
           <div className="flex items-center gap-6">
             <a href="/" className="hover:text-foreground transition-colors">Home</a>
             <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
