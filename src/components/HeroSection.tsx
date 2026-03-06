@@ -42,7 +42,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          Learn Fullstack, Python, Data Science, and more directly from M.Sc. Software Systems experts.
+          Learn Fullstack, Python, Data Science, and more through hands-on, project-based bootcamps.
         </motion.p>
 
         <motion.div

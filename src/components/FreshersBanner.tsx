@@ -19,7 +19,7 @@ const FreshersBanner = () => {
         <div className="relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 text-accent text-sm font-semibold mb-6">
             <GraduationCap size={16} />
-            Freshers' Special
+            1st Year Special
           </div>
 
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
@@ -28,7 +28,7 @@ const FreshersBanner = () => {
           </h2>
 
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-            Unlock our beginner HTML/CSS or Core Python weekend workshops at a flat 50% Freshers Discount{" "}
+            Unlock our beginner HTML/CSS or Core Python weekend workshops at a flat 50% 1st Year Discount{" "}
             <span className="text-muted-foreground/70">(Standard Price: ₹199)</span>.
           </p>
 

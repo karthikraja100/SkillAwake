@@ -9,8 +9,8 @@ const features = [
   },
   {
     icon: Users,
-    title: "Mentorship by Seniors",
-    desc: "Learn the exact roadmap from M.Sc. Software Systems experts who've been there.",
+    title: "Expert Mentorship",
+    desc: "Learn the exact roadmap from industry-experienced mentors who've been there.",
   },
   {
     icon: Award,

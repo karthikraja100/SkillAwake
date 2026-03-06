@@ -10,7 +10,7 @@ const courses = [
     title: "Web Design Fundamentals",
     desc: "HTML, CSS & JavaScript essentials to build stunning websites from scratch.",
     badge: "₹199",
-    badgeNote: "₹99 for Freshers",
+    badgeNote: "₹99 for 1st Years",
     badgeClass: "bg-primary/20 text-primary",
   },
   {
@@ -18,7 +18,7 @@ const courses = [
     title: "Core Python Mastery",
     desc: "Master Python fundamentals, data structures, and scripting for automation.",
     badge: "₹199",
-    badgeNote: "₹99 for Freshers",
+    badgeNote: "₹99 for 1st Years",
     badgeClass: "bg-primary/20 text-primary",
   },
   {
