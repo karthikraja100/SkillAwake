@@ -7,7 +7,7 @@ const RocketCursor = () => {
   const cursorY = useMotionValue(-100);
   const [visible, setVisible] = useState(false);
 
-  const springConfig = { damping: 20, stiffness: 250, mass: 0.5 };
+  const springConfig = { damping: 25, stiffness: 500, mass: 0.2 };
   const springX = useSpring(cursorX, springConfig);
   const springY = useSpring(cursorY, springConfig);
 

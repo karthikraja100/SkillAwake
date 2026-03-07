@@ -1,13 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, Users, BookOpen, Award } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { useRef } from "react";
-
-const stats = [
-  { icon: Users, value: "500+", label: "Students Trained" },
-  { icon: BookOpen, value: "8+", label: "Bootcamps" },
-  { icon: Award, value: "MSME", label: "Govt. Recognized" },
-];
 
 const HeroSection = () => {
   const ref = useRef(null);
@@ -72,7 +66,7 @@ const HeroSection = () => {
         </motion.p>
 
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
@@ -87,29 +81,6 @@ const HeroSection = () => {
               View Bootcamps
             </a>
           </Button>
-        </motion.div>
-
-        {/* Stats row */}
-        <motion.div
-          className="flex flex-wrap items-center justify-center gap-8 md:gap-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-        >
-          {stats.map((s, i) => (
-            <div key={s.label} className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                <s.icon size={20} className="text-primary" />
-              </div>
-              <div className="text-left">
-                <p className="font-display font-bold text-lg text-foreground">{s.value}</p>
-                <p className="text-xs text-muted-foreground">{s.label}</p>
-              </div>
-              {i < stats.length - 1 && (
-                <div className="hidden md:block w-px h-8 bg-border/50 ml-4" />
-              )}
-            </div>
-          ))}
         </motion.div>
       </motion.div>
 
