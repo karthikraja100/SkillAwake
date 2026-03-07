@@ -1,8 +1,9 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
-  Globe, Code2, Database, BarChart3, Brain, Server, Layers, Settings2, ExternalLink, Star, ArrowRight,
+  Globe, Code2, Database, BarChart3, Brain, Server, Layers, Settings2, Star, ArrowRight, Sparkles, Crown, Rocket,
 } from "lucide-react";
+import { useState, useRef, MouseEvent } from "react";
 
 const courses = [
   {
@@ -13,6 +14,7 @@ const courses = [
     badgeNote: "₹99 for 1st Years",
     tier: "starter" as const,
     popular: false,
+    highlights: ["HTML5 & CSS3", "Responsive Design", "JavaScript Basics"],
   },
   {
     icon: Code2,
@@ -22,6 +24,7 @@ const courses = [
     badgeNote: "₹99 for 1st Years",
     tier: "starter" as const,
     popular: true,
+    highlights: ["Python Basics", "Data Structures", "Automation Scripts"],
   },
   {
     icon: Database,
@@ -31,6 +34,7 @@ const courses = [
     badgeNote: "Core Bootcamp",
     tier: "core" as const,
     popular: false,
+    highlights: ["OOP Concepts", "Collections", "Exception Handling"],
   },
   {
     icon: BarChart3,
@@ -40,6 +44,7 @@ const courses = [
     badgeNote: "Core Bootcamp",
     tier: "core" as const,
     popular: true,
+    highlights: ["SQL Queries", "Excel Advanced", "PowerBI Dashboards"],
   },
   {
     icon: Brain,
@@ -49,6 +54,7 @@ const courses = [
     badgeNote: "Premium Track",
     tier: "premium" as const,
     popular: false,
+    highlights: ["NumPy & Pandas", "Scikit-Learn", "ML Projects"],
   },
   {
     icon: Server,
@@ -58,6 +64,7 @@ const courses = [
     badgeNote: "Premium Track",
     tier: "premium" as const,
     popular: false,
+    highlights: ["Spring Boot", "REST APIs", "Microservices"],
   },
   {
     icon: Layers,
@@ -67,6 +74,7 @@ const courses = [
     badgeNote: "Premium Track",
     tier: "premium" as const,
     popular: true,
+    highlights: ["MongoDB", "React.js", "Node.js"],
   },
   {
     icon: Settings2,
@@ -76,113 +84,257 @@ const courses = [
     badgeNote: "Premium Track",
     tier: "premium" as const,
     popular: false,
+    highlights: ["ERPNext Setup", "Customization", "Business Automation"],
   },
 ];
+
+const tiers = [
+  { key: "all", label: "All Courses", icon: Sparkles },
+  { key: "starter", label: "Starter", icon: Rocket },
+  { key: "core", label: "Core", icon: Star },
+  { key: "premium", label: "Premium", icon: Crown },
+] as const;
 
 const tierStyles = {
   starter: {
     gradient: "from-emerald-500/20 via-emerald-400/10 to-transparent",
     iconBg: "bg-gradient-to-br from-emerald-400 to-emerald-600",
     badge: "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20",
-    accentColor: "emerald",
+    tagColor: "text-emerald-600",
+    dotColor: "bg-emerald-500",
   },
   core: {
     gradient: "from-blue-500/20 via-blue-400/10 to-transparent",
     iconBg: "bg-gradient-to-br from-blue-400 to-blue-600",
     badge: "bg-blue-500/10 text-blue-700 border border-blue-500/20",
-    accentColor: "blue",
+    tagColor: "text-blue-600",
+    dotColor: "bg-blue-500",
   },
   premium: {
     gradient: "from-primary/20 via-primary/10 to-transparent",
     iconBg: "gradient-primary-bg",
     badge: "bg-primary/10 text-primary border border-primary/20",
-    accentColor: "orange",
+    tagColor: "text-primary",
+    dotColor: "bg-primary",
   },
 };
 
-const CoursesGrid = () => {
+// 3D tilt card wrapper
+const TiltCard = ({ children, className, style: cardStyle }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [6, -6]), { stiffness: 300, damping: 30 });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-6, 6]), { stiffness: 300, damping: 30 });
+
+  const handleMouse = (e: MouseEvent) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   return (
-    <section id="courses" className="py-24 px-4 relative">
-      <div className="absolute inset-0 dot-pattern opacity-20" />
+    <motion.div
+      ref={ref}
+      onMouseMove={handleMouse}
+      onMouseLeave={handleLeave}
+      style={{ rotateX, rotateY, transformPerspective: 800, ...cardStyle }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+const CoursesGrid = () => {
+  const [activeTier, setActiveTier] = useState<string>("all");
+
+  const filtered = activeTier === "all" ? courses : courses.filter(c => c.tier === activeTier);
+
+  return (
+    <section id="courses" className="py-28 px-4 relative overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 mesh-gradient" />
+      <div className="absolute inset-0 dot-pattern opacity-10" />
+
       <div className="container relative z-10">
+        {/* Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-14"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           <motion.div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-strong text-xs font-semibold text-muted-foreground mb-4 gradient-border"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-strong text-xs font-semibold text-muted-foreground mb-5"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
-            <Star size={12} className="text-primary" />
+            <Sparkles size={12} className="text-primary" />
             CHOOSE YOUR PATH
           </motion.div>
           <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
             Courses & <span className="gradient-text">Bootcamps</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto text-lg">
-            From beginner workshops to premium tracks — pick your path and start building.
+            From beginner workshops to premium tracks — pick your level and start building.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {courses.map((c, i) => {
+        {/* Tier filter tabs */}
+        <motion.div
+          className="flex justify-center mb-12"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+        >
+          <div className="inline-flex items-center gap-1 p-1.5 rounded-2xl glass-strong">
+            {tiers.map((t) => {
+              const Icon = t.icon;
+              const isActive = activeTier === t.key;
+              return (
+                <button
+                  key={t.key}
+                  onClick={() => setActiveTier(t.key)}
+                  className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${
+                    isActive
+                      ? "text-primary-foreground shadow-lg"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeTierBg"
+                      className="absolute inset-0 rounded-xl gradient-primary-bg"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2">
+                    <Icon size={14} />
+                    <span className="hidden sm:inline">{t.label}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Course cards grid */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"
+        >
+          {filtered.map((c, i) => {
             const style = tierStyles[c.tier];
             return (
               <motion.div
                 key={c.title}
-                className="group relative rounded-2xl border border-border/40 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 overflow-hidden gradient-border"
-                style={{ background: "var(--gradient-card)" }}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
+                layout
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
               >
-                {/* Top gradient accent */}
-                <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${style.gradient}`} />
+                <TiltCard
+                  className="group relative rounded-2xl overflow-hidden h-full"
+                  style={{ background: "var(--gradient-card)" }}
+                >
+                  {/* Animated border glow on hover */}
+                  <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{
+                      padding: "1.5px",
+                      background: "var(--gradient-primary)",
+                      WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      WebkitMaskComposite: "xor",
+                      maskComposite: "exclude",
+                    }}
+                  />
 
-                {/* Background glow */}
-                <div className={`absolute -top-20 -right-20 w-40 h-40 rounded-full bg-gradient-to-br ${style.gradient} blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
+                  {/* Subtle border for default state */}
+                  <div className="absolute inset-0 rounded-2xl border border-border/50 group-hover:border-transparent transition-colors duration-500" />
 
-                {/* Popular badge */}
-                {c.popular && (
-                  <div className="absolute top-3 right-3 z-10">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent/15 text-accent text-[10px] font-bold uppercase tracking-wider border border-accent/20">
-                      <Star size={10} className="fill-accent" /> Popular
-                    </span>
+                  {/* Background glow on hover */}
+                  <div className={`absolute -top-24 -right-24 w-48 h-48 rounded-full bg-gradient-to-br ${style.gradient} blur-3xl opacity-0 group-hover:opacity-80 transition-all duration-700`} />
+                  <div className={`absolute -bottom-24 -left-24 w-40 h-40 rounded-full bg-gradient-to-tr ${style.gradient} blur-3xl opacity-0 group-hover:opacity-40 transition-all duration-700 delay-100`} />
+
+                  {/* Popular badge */}
+                  {c.popular && (
+                    <div className="absolute top-4 right-4 z-20">
+                      <motion.span
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent/15 text-accent text-[10px] font-bold uppercase tracking-wider border border-accent/25 backdrop-blur-sm"
+                        animate={{ scale: [1, 1.05, 1] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <Star size={9} className="fill-accent" /> Popular
+                      </motion.span>
+                    </div>
+                  )}
+
+                  <div className="relative z-10 p-6 flex flex-col h-full">
+                    {/* Icon */}
+                    <div className="mb-5">
+                      <div className={`w-12 h-12 rounded-xl ${style.iconBg} flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:shadow-xl transition-all duration-300`}>
+                        <c.icon size={22} className="text-white" />
+                      </div>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-display font-bold text-lg mb-2 text-foreground">
+                      {c.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-grow">{c.desc}</p>
+
+                    {/* Highlights */}
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {c.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-secondary/80 text-muted-foreground"
+                        >
+                          <span className={`w-1 h-1 rounded-full ${style.dotColor}`} />
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Divider */}
+                    <div className="h-px bg-border/60 mb-4" />
+
+                    {/* Price row */}
+                    <div className="flex items-center justify-between mb-4">
+                      <span className={`inline-block text-xs font-semibold px-3 py-1.5 rounded-full ${style.badge}`}>
+                        {c.badgeNote}
+                      </span>
+                      <span className="text-lg font-bold font-display text-foreground">{c.badge}</span>
+                    </div>
+
+                    {/* CTA */}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full group-hover:gradient-primary-bg group-hover:text-primary-foreground group-hover:border-transparent transition-all duration-300"
+                      asChild
+                    >
+                      <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
+                        Register Now <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    </Button>
                   </div>
-                )}
-
-                <div className="relative z-10 p-6">
-                  <div className={`w-12 h-12 rounded-xl ${style.iconBg} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                    <c.icon size={22} className="text-white" />
-                  </div>
-
-                  <h3 className="font-display font-semibold text-lg mb-2 group-hover:text-foreground transition-colors">
-                    {c.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-5 leading-relaxed">{c.desc}</p>
-
-                  <div className="flex items-center gap-2 mb-5">
-                    <span className={`inline-block text-xs font-semibold px-3 py-1.5 rounded-full ${style.badge}`}>
-                      {c.badgeNote}
-                    </span>
-                    <span className="text-sm font-bold text-foreground">{c.badge}</span>
-                  </div>
-
-                  <Button variant="outline" size="sm" className="w-full group-hover:bg-secondary/50 transition-all" asChild>
-                    <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
-                      Register Now <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </a>
-                  </Button>
-                </div>
+                </TiltCard>
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
