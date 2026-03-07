@@ -38,7 +38,7 @@ const Footer = () => {
         <div className="container">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
             <div className="flex items-center gap-3">
-              <img src={logo} alt="Skill Awake" className="h-10 w-auto" />
+              <img src={logo} alt="Skill Awake" className="h-12 w-auto drop-shadow-md" />
             </div>
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground">

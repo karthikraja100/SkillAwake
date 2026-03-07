@@ -29,12 +29,15 @@ const Navbar = () => {
       }`}
     >
       <div className="container flex h-16 items-center justify-between">
-        <a href="/" className="flex items-center gap-2 group">
-          <img
-            src={logo}
-            alt="Skill Awake"
-            className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
-          />
+        <a href="/" className="flex items-center gap-2.5 group">
+          <div className="relative">
+            <img
+              src={logo}
+              alt="Skill Awake"
+              className="h-12 w-auto transition-transform duration-300 group-hover:scale-105 drop-shadow-md"
+            />
+            <div className="absolute inset-0 rounded-full bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 scale-150" />
+          </div>
         </a>
 
         {/* Desktop */}
