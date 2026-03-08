@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 const items = [
   { icon: ShieldCheck, text: "Govt. of India Recognized (MSME)" },
   { icon: Award, text: "UDYAM-TN-03-0313682" },
-  { icon: Users, text: "500+ Students Trained" },
   { icon: Rocket, text: "100% Hands-On Projects" },
 ];
 

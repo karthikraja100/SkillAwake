@@ -2,6 +2,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
+import RocketAnimation from "./RocketAnimation";
 
 const HeroSection = () => {
   const ref = useRef(null);
@@ -31,6 +33,8 @@ const HeroSection = () => {
         {/* Dot pattern overlay */}
         <div className="absolute inset-0 dot-pattern opacity-30" />
       </div>
+
+      <RocketAnimation />
 
       <motion.div className="container relative z-10 text-center px-4" style={{ y, opacity }}>
         <motion.div
@@ -72,9 +76,9 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <Button variant="hero" size="xl" className="relative" asChild>
-            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
+            <Link to="/enroll">
               Start Learning <ArrowRight size={20} />
-            </a>
+            </Link>
           </Button>
           <Button variant="glass" size="lg" asChild>
             <a href="#courses">
@@ -85,7 +89,7 @@ const HeroSection = () => {
       </motion.div>
 
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-20" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-20 pointer-events-none" />
     </section>
   );
 };

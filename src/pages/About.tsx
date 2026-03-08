@@ -111,26 +111,26 @@ const About = () => {
         <div className="absolute inset-0 dot-pattern opacity-10" />
         <div className="container grid md:grid-cols-2 gap-16 items-center relative z-10">
           <motion.div
-            className="relative rounded-3xl overflow-hidden aspect-[4/3] glass-strong gradient-border"
+            className="relative flex items-center justify-center aspect-[4/3]"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div className="absolute inset-0 gradient-primary-bg opacity-10" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <motion.div
-                  className="w-24 h-24 mx-auto rounded-2xl bg-primary/15 flex items-center justify-center"
-                  animate={{ rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <img src={logo} alt="Skill Awake" className="h-16 w-auto" />
-                </motion.div>
-                <p className="text-muted-foreground font-display font-semibold text-lg">Team Collaboration</p>
-                <p className="text-muted-foreground/60 text-sm">6 engineers, 1 mission</p>
-              </div>
-            </div>
+            {/* Background glow for the logo */}
+            <motion.div
+              className="absolute w-[80%] h-[80%] bg-primary/20 rounded-full blur-[100px]"
+              animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            
+            <motion.img 
+               src={logo} 
+               alt="Skill Awake" 
+               className="relative z-10 w-full max-w-[80%] h-auto drop-shadow-2xl"
+               animate={{ y: [-20, 20, -20], rotate: [-2, 2, -2] }}
+               transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
           </motion.div>
 
           <motion.div
@@ -286,7 +286,7 @@ const About = () => {
         >
           <div className="inline-flex items-center gap-2 glass-strong rounded-full px-6 py-3 text-muted-foreground gradient-border">
             <Mail size={18} className="text-primary" />
-            <span className="font-medium">hello@skillawake.in</span>
+            <span className="font-medium">skillawaketech@gmail.com</span>
           </div>
         </motion.div>
       </section>
@@ -302,7 +302,7 @@ const About = () => {
             <a href="/" className="hover:text-foreground transition-colors">Home</a>
             <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
             <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-            <span className="text-primary/80 font-medium">hello@skillawake.in</span>
+            <span className="text-primary/80 font-medium">skillawaketech@gmail.com</span>
           </div>
         </div>
       </footer>

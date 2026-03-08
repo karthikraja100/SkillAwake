@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { Rocket, ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import logo from "@/assets/skill-awake-logo.png";
 
 const Footer = () => {
@@ -19,7 +20,7 @@ const Footer = () => {
             Ready to Level Up Your Skills?
           </h2>
           <p className="text-primary-foreground/80 text-lg mb-8 max-w-lg mx-auto">
-            Join 500+ students who are building real-world projects with Skill Awake.
+            Join students who are building real-world projects with Skill Awake.
           </p>
           <Button
             size="xl"
@@ -43,16 +44,16 @@ const Footer = () => {
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Mail size={16} className="text-primary" />
-              <span>hello@skillawake.in</span>
+              <span>skillawaketech@gmail.com</span>
             </div>
           </div>
 
           <div className="border-t border-border/30 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
             <p>© 2026 Skill Awake. All rights reserved.</p>
             <div className="flex items-center gap-6">
-              <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-              <a href="/about" className="hover:text-foreground transition-colors">Contact Us</a>
+              <Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
+              <Link to="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+              <Link to="/about" className="hover:text-foreground transition-colors">Contact Us</Link>
               <a href="#" className="hover:text-primary transition-colors font-medium text-primary/80">
                 Verify Certificate
               </a>

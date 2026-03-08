@@ -22,14 +22,27 @@ const FreshersBanner = () => {
           {/* Left: visual */}
           <div className="shrink-0">
             <motion.div
-              className="w-28 h-28 rounded-3xl gradient-primary-bg flex items-center justify-center shadow-2xl relative"
+              className="w-28 h-28 rounded-[50%] gradient-primary-bg flex items-center justify-center shadow-2xl relative"
               animate={{ rotate: [0, 5, -5, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <GraduationCap size={48} className="text-primary-foreground" />
-              <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center text-accent-foreground text-xs font-bold shadow-lg">
-                50%
-              </div>
+              <GraduationCap size={44} className="text-primary-foreground drop-shadow-md" />
+
+              {/* Rotating 50% Badge container */}
+              <motion.div
+                className="absolute w-full h-full"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+              >
+                {/* 50% Badge */}
+                <motion.div
+                  className="absolute -top-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-accent flex items-center justify-center text-accent-foreground text-sm font-bold shadow-lg border-4 border-background"
+                  animate={{ rotate: -360 }} /* Counter-rotate to stay upright */
+                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                >
+                  50%
+                </motion.div>
+              </motion.div>
             </motion.div>
           </div>
 
@@ -37,7 +50,7 @@ const FreshersBanner = () => {
           <div className="text-center md:text-left flex-1">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/15 text-accent text-sm font-semibold mb-4">
               <Zap size={14} />
-              1st Year Exclusive
+              1st Year Clg Students
             </div>
 
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">

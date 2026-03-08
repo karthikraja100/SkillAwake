@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import {
   Globe, Code2, Database, BarChart3, Brain, Server, Layers, Settings2, Star, ArrowRight, Sparkles, Crown, Rocket,
 } from "lucide-react";
@@ -11,7 +12,7 @@ const courses = [
     title: "Web Design Fundamentals",
     desc: "HTML, CSS & JavaScript essentials to build stunning websites from scratch.",
     badge: "₹199",
-    badgeNote: "₹99 for 1st Years",
+    badgeNote: "₹99 for 1st Yr Clg Students",
     tier: "starter" as const,
     popular: false,
     highlights: ["HTML5 & CSS3", "Responsive Design", "JavaScript Basics"],
@@ -21,7 +22,7 @@ const courses = [
     title: "Core Python Mastery",
     desc: "Master Python fundamentals, data structures, and scripting for automation.",
     badge: "₹199",
-    badgeNote: "₹99 for 1st Years",
+    badgeNote: "₹99 for 1st Yr Clg Students",
     tier: "starter" as const,
     popular: true,
     highlights: ["Python Basics", "Data Structures", "Automation Scripts"],
@@ -30,7 +31,7 @@ const courses = [
     icon: Database,
     title: "Core Java Foundations",
     desc: "OOP, collections, and core Java concepts to build robust applications.",
-    badge: "₹499 – ₹899",
+    badge: "₹899",
     badgeNote: "Core Bootcamp",
     tier: "core" as const,
     popular: false,
@@ -40,7 +41,7 @@ const courses = [
     icon: BarChart3,
     title: "Data Analytics & PowerBI",
     desc: "Transform raw data into actionable insights with SQL, Excel & PowerBI.",
-    badge: "₹499 – ₹899",
+    badge: "₹899",
     badgeNote: "Core Bootcamp",
     tier: "core" as const,
     popular: true,
@@ -97,11 +98,14 @@ const tiers = [
 
 const tierStyles = {
   starter: {
-    gradient: "from-emerald-500/20 via-emerald-400/10 to-transparent",
-    iconBg: "bg-gradient-to-br from-emerald-400 to-emerald-600",
-    badge: "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20",
-    tagColor: "text-emerald-600",
-    dotColor: "bg-emerald-500",
+    gradient: "from-green-500/20 via-green-400/10 to-transparent",
+    iconBg: "bg-gradient-to-br from-green-400 to-green-600",
+    badge: "bg-green-500/10 text-green-700 border border-green-500/20",
+    tagColor: "text-green-600",
+    dotColor: "bg-green-500",
+    borderGlow: "linear-gradient(135deg, #22c55e, #16a34a)",
+    buttonHover: "group-hover:bg-gradient-to-r group-hover:from-green-500 group-hover:to-green-600 group-hover:text-white group-hover:border-transparent",
+    activeTabBg: "bg-gradient-to-r from-green-500 to-green-600",
   },
   core: {
     gradient: "from-blue-500/20 via-blue-400/10 to-transparent",
@@ -109,6 +113,9 @@ const tierStyles = {
     badge: "bg-blue-500/10 text-blue-700 border border-blue-500/20",
     tagColor: "text-blue-600",
     dotColor: "bg-blue-500",
+    borderGlow: "linear-gradient(135deg, #3b82f6, #2563eb)",
+    buttonHover: "group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-blue-600 group-hover:text-white group-hover:border-transparent",
+    activeTabBg: "bg-gradient-to-r from-blue-500 to-blue-600",
   },
   premium: {
     gradient: "from-primary/20 via-primary/10 to-transparent",
@@ -116,6 +123,9 @@ const tierStyles = {
     badge: "bg-primary/10 text-primary border border-primary/20",
     tagColor: "text-primary",
     dotColor: "bg-primary",
+    borderGlow: "var(--gradient-primary)",
+    buttonHover: "group-hover:gradient-primary-bg group-hover:text-primary-foreground group-hover:border-transparent",
+    activeTabBg: "gradient-primary-bg",
   },
 };
 
@@ -204,16 +214,16 @@ const CoursesGrid = () => {
                 <button
                   key={t.key}
                   onClick={() => setActiveTier(t.key)}
-                  className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${
-                    isActive
-                      ? "text-primary-foreground shadow-lg"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
+                  className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${isActive
+                    ? "text-primary-foreground shadow-lg"
+                    : "text-muted-foreground hover:text-foreground"
+                    }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeTierBg"
-                      className="absolute inset-0 rounded-xl gradient-primary-bg"
+                      className={`absolute inset-0 rounded-xl ${t.key === "all" ? "gradient-primary-bg" : tierStyles[t.key as keyof typeof tierStyles].activeTabBg
+                        }`}
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -251,7 +261,7 @@ const CoursesGrid = () => {
                   <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     style={{
                       padding: "1.5px",
-                      background: "var(--gradient-primary)",
+                      background: style.borderGlow,
                       WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
                       WebkitMaskComposite: "xor",
                       maskComposite: "exclude",
@@ -322,12 +332,12 @@ const CoursesGrid = () => {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="w-full group-hover:gradient-primary-bg group-hover:text-primary-foreground group-hover:border-transparent transition-all duration-300"
+                      className={`w-full transition-all duration-300 ${style.buttonHover}`}
                       asChild
                     >
-                      <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
+                      <Link to={`/enroll?course=${encodeURIComponent(c.title)}`}>
                         Register Now <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                      </a>
+                      </Link>
                     </Button>
                   </div>
                 </TiltCard>

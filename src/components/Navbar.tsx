@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/skill-awake-logo.png";
 
@@ -22,11 +23,10 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
           ? "glass-strong shadow-lg shadow-foreground/[0.03]"
           : "bg-transparent"
-      }`}
+        }`}
     >
       <div className="container flex h-16 items-center justify-between">
         <a href="/" className="flex items-center gap-2.5 group">
@@ -52,9 +52,9 @@ const Navbar = () => {
             </a>
           ))}
           <Button variant="hero" size="sm" asChild>
-            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
+            <Link to="/enroll">
               Enroll Now
-            </a>
+            </Link>
           </Button>
         </div>
 
@@ -78,9 +78,9 @@ const Navbar = () => {
             </a>
           ))}
           <Button variant="hero" size="sm" className="w-full" asChild>
-            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
+            <Link to="/enroll" onClick={() => setOpen(false)}>
               Enroll Now
-            </a>
+            </Link>
           </Button>
         </div>
       )}
