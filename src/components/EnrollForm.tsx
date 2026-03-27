@@ -34,6 +34,7 @@ const formSchema = z.object({
   year: z.string().min(1, "Year of study is required"),
   idProofLink: z.string().url("Please enter a valid link (e.g., Google Drive link)").optional().or(z.literal("")),
   message: z.string().optional(),
+  voucherCode: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -69,6 +70,7 @@ export function EnrollForm() {
       year: "",
       idProofLink: "",
       message: "",
+      voucherCode: "",
     },
   });
 
@@ -241,10 +243,10 @@ export function EnrollForm() {
               <FormItem>
                 <FormLabel>College ID Proof Link (Google Drive / One Drive)</FormLabel>
                 <FormControl>
-                  <Input 
-                    placeholder="Paste the link to your ID card here..." 
-                    {...field} 
-                    className="glass-strong" 
+                  <Input
+                    placeholder="Paste the link to your ID card here..."
+                    {...field}
+                    className="glass-strong"
                   />
                 </FormControl>
                 <p className="text-[10px] text-muted-foreground italic">
@@ -272,7 +274,23 @@ export function EnrollForm() {
               </FormItem>
             )}
           />
-
+          <FormField
+            control={form.control}
+            name="voucherCode"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Voucher / Promo Code (Optional)</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="e.g. SKILL200"
+                    {...field}
+                    className="glass-strong uppercase" // uppercase makes it look like a promo code
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
           <Button
             type="submit"
             className="w-full gradient-primary-bg h-12 text-lg font-bold group"

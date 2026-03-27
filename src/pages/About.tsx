@@ -14,39 +14,30 @@ const fadeUp = {
   }),
 };
 
-const mentors = [
-  { name: "Aravind K", role: "Tech Lead — Fullstack", linkedin: "#" },
-  { name: "Dharshini M", role: "Operations Head", linkedin: "#" },
-  { name: "Karthik R", role: "ML & Data Science Lead", linkedin: "#" },
-  { name: "Priya S", role: "UI/UX & Frontend Lead", linkedin: "#" },
-  { name: "Surya V", role: "Backend & DevOps Lead", linkedin: "#" },
-  { name: "Nithya J", role: "Community & Outreach", linkedin: "#" },
-];
-
 const contactCards = [
   {
     icon: <MessageCircle size={32} />,
     gradient: "from-emerald-400 to-emerald-600",
     glow: "shadow-[0_8px_30px_-10px_hsl(150_60%_40%/0.4)]",
-    title: "Chat with Us",
-    subtitle: "Instant replies for course queries.",
-    href: "https://wa.me/919876543210",
+    title: "WhatsApp Community",
+    subtitle: "Join the discussion and get instant support.",
+    href: "https://chat.whatsapp.com/EGfV41jv8ZIFxFVsj7S49e",
   },
   {
     icon: <Linkedin size={32} />,
     gradient: "from-blue-500 to-blue-700",
     glow: "shadow-[0_8px_30px_-10px_hsl(220_70%_50%/0.4)]",
-    title: "Follow Our Journey",
-    subtitle: "Connect with the founders and see our professional updates.",
-    href: "https://linkedin.com/company/skillawake",
+    title: "LinkedIn",
+    subtitle: "Professional updates and industry insights.",
+    href: "https://www.linkedin.com/company/skill-awake/",
   },
   {
     icon: <Instagram size={32} />,
     gradient: "from-pink-500 via-red-500 to-yellow-500",
     glow: "shadow-[0_8px_30px_-10px_hsl(330_70%_50%/0.4)]",
-    title: "Join the Community",
-    subtitle: "Behind-the-scenes, coding tips, and workshop updates.",
-    href: "https://instagram.com/skillawake",
+    title: "Instagram",
+    subtitle: "Behind-the-scenes and workshop highlights.",
+    href: "https://www.instagram.com/skillawake?igsh=MW93eWJqdW1xY3J0ZQ==",
   },
 ];
 
@@ -100,7 +91,7 @@ const About = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            We are a team of six 4th-year seniors dedicated to helping students master real-world tech skills through 100% hands-on bootcamps.
+            We are a dedicated team helping students master real-world tech skills through 100% hands-on bootcamps.
           </motion.p>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-20" />
@@ -171,11 +162,10 @@ const About = () => {
         </div>
       </section>
 
-      {/* Mentors */}
+      {/* Contact & Community */}
       <section className="py-24 px-4 relative overflow-hidden">
         <div className="absolute inset-0 gradient-hero-bg" />
         <div className="absolute inset-0 dot-pattern opacity-15" />
-
         <div className="container relative z-10 text-center mb-16">
           <motion.div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-strong text-xs font-semibold text-muted-foreground mb-4 gradient-border"
@@ -183,7 +173,7 @@ const About = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
-            THE TEAM
+            COMMUNITY
           </motion.div>
           <motion.h2
             className="font-display text-3xl md:text-5xl font-bold mb-4"
@@ -191,61 +181,10 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Meet Your <span className="gradient-text">Mentors</span>
+            Join Our <span className="gradient-text">Community</span>
           </motion.h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Six passionate engineers building the future of tech education.
-          </p>
-        </div>
-
-        <div className="container relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {mentors.map((m, i) => (
-            <motion.div
-              key={m.name}
-              className="glass-strong rounded-2xl p-8 text-center group hover:-translate-y-2 transition-all duration-500 gradient-border"
-              custom={i}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <motion.div
-                className="w-24 h-24 mx-auto rounded-full gradient-primary-bg mb-5 flex items-center justify-center text-primary-foreground font-display text-2xl font-bold shadow-xl relative"
-                whileHover={{ scale: 1.1 }}
-              >
-                {m.name.split(" ").map((n) => n[0]).join("")}
-                <div className="absolute inset-0 rounded-full border-2 border-primary/20 animate-[pulse-ring_2s_ease-out_infinite]" />
-              </motion.div>
-              <h3 className="font-display text-xl font-bold mb-1">{m.name}</h3>
-              <p className="text-muted-foreground text-sm mb-4">{m.role}</p>
-              <a
-                href={m.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline font-medium"
-              >
-                <Linkedin size={16} /> Connect
-              </a>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section className="py-24 px-4 relative">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="container relative z-10 text-center mb-16">
-          <motion.h2
-            className="font-display text-3xl md:text-5xl font-bold mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            Let's Build Something{" "}
-            <span className="gradient-text">Great Together</span>
-          </motion.h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Have questions about a bootcamp? Want to partner with us? Reach out!
+            Connect with us on social media, join the discussion, and never miss an update!
           </p>
         </div>
 

@@ -5,17 +5,17 @@ const steps = [
   {
     icon: MousePointerClick,
     title: "Click Register",
-    desc: "Click any 'Register' button to open our official Google Form.",
+    desc: "Click any 'Register' button to open the enrollment form for your chosen course.",
   },
   {
     icon: FileText,
-    title: "Fill & Pay",
-    desc: "Fill in your details and scan the secure Skill Awake UPI QR Code inside the form.",
+    title: "Fill & Submit",
+    desc: "Fill in your details and submit your enrollment application securely on our website.",
   },
   {
     icon: MessageCircle,
-    title: "Get Access",
-    desc: "Upload your payment screenshot and get instant access to the batch WhatsApp group!",
+    title: "We'll Contact You",
+    desc: "Our team will verify your details and contact you shortly for further steps and payment.",
   },
 ];
 
