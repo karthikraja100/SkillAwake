@@ -74,6 +74,16 @@ export function EnrollForm() {
     },
   });
 
+  const selectedCourse = form.watch("course");
+  const isEligibleForCoupon = [
+    "Core Java Foundations",
+    "Data Analytics & PowerBI",
+    "Advanced Python & ML",
+    "Advanced Java & Spring Boot",
+    "Full Stack Web Dev (MERN)",
+    "ERPNext Implementation"
+  ].includes(selectedCourse);
+
   useEffect(() => {
     const courseParam = searchParams.get("course");
     if (courseParam) {
@@ -89,13 +99,18 @@ export function EnrollForm() {
   async function onSubmit(values: FormValues) {
     setIsSubmitting(true);
     try {
+      const submitValues = {
+        ...values,
+        voucherCode: isEligibleForCoupon ? values.voucherCode : "",
+      };
+
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: {
           "Content-Type": "text/plain",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify(submitValues),
       });
 
       setIsSuccess(true);
@@ -274,23 +289,25 @@ export function EnrollForm() {
               </FormItem>
             )}
           />
-          <FormField
-            control={form.control}
-            name="voucherCode"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Voucher / Promo Code (Optional)</FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="e.g. SKILL200"
-                    {...field}
-                    className="glass-strong uppercase" // uppercase makes it look like a promo code
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          {isEligibleForCoupon && (
+            <FormField
+              control={form.control}
+              name="voucherCode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Voucher / Promo Code (Optional)</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g. SKILL200"
+                      {...field}
+                      className="glass-strong uppercase" // uppercase makes it look like a promo code
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          )}
           <Button
             type="submit"
             className="w-full gradient-primary-bg h-12 text-lg font-bold group"
