@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Zap, ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const FreshersBanner = () => {
   return (
@@ -77,9 +78,9 @@ const FreshersBanner = () => {
 
             <div className="flex flex-col sm:flex-row items-center gap-4 md:justify-start justify-center">
               <Button variant="accent" size="lg" asChild>
-                <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
+                <Link to="/enroll">
                   Claim ₹749 Offer <ArrowRight size={18} />
-                </a>
+                </Link>
               </Button>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Sparkles size={14} className="text-primary" />
