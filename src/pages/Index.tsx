@@ -5,6 +5,7 @@ import FreshersBanner from "@/components/FreshersBanner";
 import CoursesGrid from "@/components/CoursesGrid";
 import HowToEnroll from "@/components/HowToEnroll";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import RocketCursor from "@/components/RocketCursor";
 
@@ -19,6 +20,7 @@ const Index = () => {
       <CoursesGrid />
       <HowToEnroll />
       <WhyChooseUs />
+      <Testimonials />
       <Footer />
     </div>
   );
