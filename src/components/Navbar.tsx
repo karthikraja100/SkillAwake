@@ -6,6 +6,7 @@ import logo from "@/assets/skillawake_tittle.png";
 
 const navLinks = [
   { label: "Home", href: "/", type: "route" },
+  { label: "Hackathon 2.0", href: "/hackathon", type: "route" },
   { label: "Bootcamps", href: "/#courses", type: "anchor" },
   { label: "Why Choose Us", href: "/#why-us", type: "anchor" },
   { label: "About Us", href: "/about", type: "route" },

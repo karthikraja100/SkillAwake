@@ -43,7 +43,7 @@ const RocketCursor = () => {
     <>
       {/* Glow trail */}
       <motion.div
-        className="fixed top-0 left-0 z-[9998] pointer-events-none"
+        className="fixed top-0 left-0 z-[9998] pointer-events-none hidden md:block"
         style={{ x: springX, y: springY }}
         animate={{
           opacity: visible ? (isClicking ? 0.6 : 0.3) : 0,
@@ -56,7 +56,7 @@ const RocketCursor = () => {
 
       {/* Rocket */}
       <motion.div
-        className="fixed top-0 left-0 z-[9999] pointer-events-none"
+        className="fixed top-0 left-0 z-[9999] pointer-events-none hidden md:block"
         style={{ x: springX, y: springY }}
         animate={{
           opacity: visible ? 1 : 0,

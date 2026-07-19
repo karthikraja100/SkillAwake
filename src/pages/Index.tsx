@@ -8,6 +8,7 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import RocketCursor from "@/components/RocketCursor";
+import HackathonBanner from "@/components/HackathonBanner";
 
 const Index = () => {
   return (
@@ -15,6 +16,7 @@ const Index = () => {
       <RocketCursor />
       <Navbar />
       <HeroSection />
+      <HackathonBanner />
       <TrustBanner />
       <FreshersBanner />
       <CoursesGrid />
